@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考试成绩 - 在线考试系统</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- 头部 -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 style="margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: var(--text-primary);">考试成绩单</h2>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                        <span class="badge" style="background: #e0e7ff; color: var(--primary-color);">👤 <span id="userName">学生</span></span>
+                        <span style="margin-left: 1rem;">📅 <span id="submitTime">--</span></span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="logoutBtn">退出</button>
+            </div>
+        </div>
+        
+        <!-- 成绩摘要 -->
+        <div class="card" style="text-align: center;">
+            <h3 id="examTitle" style="margin-bottom: 2rem;">考试名称</h3>
+            
+            <!-- 成绩圆环 -->
+            <div class="score-circle-container">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <!-- 背景圆环 -->
+                    <path class="circle-bg"
+                        d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                    <!-- 进度圆环（动态颜色和长度） -->
+                    <path class="circle" id="scoreCirclePath"
+                        stroke-dasharray="0, 100" 
+                        d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        stroke="var(--primary-color)" 
+                    />
+                    <!-- 中间文字 -->
+                    <text x="18" y="20.35" class="percentage" id="percentage">0%</text>
+                </svg>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1rem;">
+                <div>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary);">我的得分</div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-color);" id="userScore">0</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary);">卷面总分</div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);" id="totalScore">100</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.9rem; color: var(--text-secondary);">评级</div>
+                    <div style="font-size: 1.5rem; font-weight: 800;" id="grade">--</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 统计信息 -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-around; text-align: center;">
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--success-color);">
+                        <span id="correctCount">0</span>
+                    </div>
+                    <div style="color: var(--text-secondary); margin-top: 0.5rem;">答对题数</div>
+                </div>
+                <div>
+                    <div style="font-size: 2.5rem; font-weight: 800; color: var(--text-light);">
+                        <span id="totalCount">0</span>
+                    </div>
+                    <div style="color: var(--text-secondary); margin-top: 0.5rem;">总题数</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 答题详情 -->
+        <div class="card">
+            <h3>📋 答题详情</h3>
+            <div id="detailsContainer"></div>
+        </div>
+        
+        <!-- 操作按钮 -->
+        <div class="card" style="text-align: center; padding: 2rem;">
+            <button class="btn btn-primary" id="retryBtn" style="min-width: 240px; font-size: 1.1rem;">
+                再考一次
+            </button>
+        </div>
+    </div>
+    
+    <script src="/js/ui-components.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/result.js"></script>
+</body>
+</html>

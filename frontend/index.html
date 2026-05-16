@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线考试系统 - 登录</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- 登录容器 -->
+    <div class="container">
+        <div class="card login-card">
+            <h1>在线考试系统</h1>
+            <p>
+                欢迎使用在线考试与自动评分系统
+            </p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="请输入用户名"
+                        autocomplete="username"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="请输入密码"
+                        autocomplete="current-password"
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                    登录系统
+                </button>
+            </form>
+            
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px dashed #cbd5e1;">
+                <p style="font-size: 0.875rem;">
+                    测试账号
+                </p>
+                <div style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.8; text-align: left; background: rgba(241, 245, 249, 0.5); padding: 1rem; border-radius: var(--radius-md);">
+                    <div>👨‍🎓 学生账号1：<strong>student1</strong> / 123456</div>
+                    <div>👨‍🎓 学生账号2：<strong>student2</strong> / 123456</div>
+                    <div>👨‍💼 管理员账号：<strong>admin</strong> / admin123</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/ui-components.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

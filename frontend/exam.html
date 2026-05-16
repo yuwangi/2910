@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线考试 - 答题中</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- 头部 -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h2 id="examTitle" style="margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: var(--text-primary);">加载中...</h2>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <span class="badge" style="background: #e0e7ff; color: var(--primary-color);">👤 <span id="userName">学生</span></span>
+                        <span>📝 共 <span id="questionCount">0</span> 题</span>
+                        <span>💯 总分 <span id="totalScore">0</span> 分</span>
+                        <span style="color: var(--success-color); font-weight: 600;">✅ 已答 <span id="answeredCount">0</span> 题</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="logoutBtn">退出登录</button>
+            </div>
+        </div>
+        
+        <!-- 试题列表 -->
+        <div id="questionsContainer"></div>
+        
+        <!-- 提交按钮 -->
+        <div class="card" style="text-align: center; padding: 2rem;">
+            <button class="btn btn-primary btn-full" id="submitBtn" style="max-width: 400px; font-size: 1.1rem; padding: 1rem;">
+                提交答卷
+            </button>
+        </div>
+    </div>
+    
+    <script src="/js/ui-components.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/exam.js"></script>
+</body>
+</html>
